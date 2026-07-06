@@ -1,0 +1,30 @@
+# === .NET / MAUI build output ===
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+*.userprefs
+
+# === Publicación ===
+publish/
+[Pp]ublish/
+*.app/
+
+# === IDEs ===
+.idea/
+.vs/
+.vscode/
+*.swp
+*.DS_Store
+
+# === Rider ===
+*.sln.iml
+
+# === macOS ===
+.DS_Store
+._*
+
+# === Carpeta de build fuera de iCloud (local) ===
+CalcBuild/

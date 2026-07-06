@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Calculadora.MainPage"
+             Title="Calculadora"
+             BackgroundColor="{StaticResource Gray950}">
+
+    <!-- Estilos locales para los botones de la calculadora -->
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Style x:Key="KeyBase" TargetType="Button">
+                <Setter Property="FontSize" Value="26" />
+                <Setter Property="FontAttributes" Value="Bold" />
+                <Setter Property="CornerRadius" Value="16" />
+                <Setter Property="Margin" Value="4" />
+                <Setter Property="HeightRequest" Value="70" />
+                <Setter Property="TextColor" Value="{StaticResource White}" />
+            </Style>
+
+            <Style x:Key="KeyNumber" TargetType="Button" BasedOn="{StaticResource KeyBase}">
+                <Setter Property="BackgroundColor" Value="{StaticResource Gray600}" />
+            </Style>
+
+            <Style x:Key="KeyOperator" TargetType="Button" BasedOn="{StaticResource KeyBase}">
+                <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+            </Style>
+
+            <Style x:Key="KeyFunction" TargetType="Button" BasedOn="{StaticResource KeyBase}">
+                <Setter Property="BackgroundColor" Value="{StaticResource Gray500}" />
+            </Style>
+
+            <Style x:Key="KeyEquals" TargetType="Button" BasedOn="{StaticResource KeyBase}">
+                <Setter Property="BackgroundColor" Value="{StaticResource Tertiary}" />
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="10">
+
+        <!-- Pantalla / visor -->
+        <Border Grid.Row="0"
+                BackgroundColor="{StaticResource Gray900}"
+                StrokeThickness="0"
+                Padding="20,16">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="20" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="4">
+                <!-- Expresion en curso (visibilidad del estado del sistema) -->
+                <Label x:Name="ExpressionLabel"
+                       Text=""
+                       FontSize="20"
+                       TextColor="{StaticResource Gray300}"
+                       HorizontalTextAlignment="End"
+                       LineBreakMode="TailTruncation"
+                       SemanticProperties.Description="Operacion en curso" />
+                <!-- Resultado / entrada actual -->
+                <Label x:Name="ResultLabel"
+                       Text="0"
+                       FontSize="52"
+                       FontAttributes="Bold"
+                       TextColor="{StaticResource White}"
+                       HorizontalTextAlignment="End"
+                       MaxLines="1"
+                       LineBreakMode="TailTruncation"
+                       SemanticProperties.Description="Resultado actual" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Teclado -->
+        <Grid Grid.Row="1"
+              RowDefinitions="*,*,*,*,*"
+              ColumnDefinitions="*,*,*,*"
+              ColumnSpacing="0"
+              RowSpacing="0">
+
+            <!-- Fila 1: funciones -->
+            <Button Grid.Row="0" Grid.Column="0" Text="C"
+                    Style="{StaticResource KeyFunction}" Clicked="OnClearClicked"
+                    SemanticProperties.Hint="Borra toda la operacion" />
+            <Button Grid.Row="0" Grid.Column="1" Text="⌫"
+                    Style="{StaticResource KeyFunction}" Clicked="OnBackspaceClicked"
+                    SemanticProperties.Hint="Borra el ultimo digito" />
+            <Button Grid.Row="0" Grid.Column="2" Text="%"
+                    Style="{StaticResource KeyFunction}" Clicked="OnPercentClicked"
+                    SemanticProperties.Hint="Calcula el porcentaje" />
+            <Button Grid.Row="0" Grid.Column="3" Text="÷"
+                    Style="{StaticResource KeyOperator}" Clicked="OnOperatorClicked"
+                    CommandParameter="÷" />
+
+            <!-- Fila 2 -->
+            <Button Grid.Row="1" Grid.Column="0" Text="7"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="7" />
+            <Button Grid.Row="1" Grid.Column="1" Text="8"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="8" />
+            <Button Grid.Row="1" Grid.Column="2" Text="9"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="9" />
+            <Button Grid.Row="1" Grid.Column="3" Text="×"
+                    Style="{StaticResource KeyOperator}" Clicked="OnOperatorClicked" CommandParameter="×" />
+
+            <!-- Fila 3 -->
+            <Button Grid.Row="2" Grid.Column="0" Text="4"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="4" />
+            <Button Grid.Row="2" Grid.Column="1" Text="5"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="5" />
+            <Button Grid.Row="2" Grid.Column="2" Text="6"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="6" />
+            <Button Grid.Row="2" Grid.Column="3" Text="−"
+                    Style="{StaticResource KeyOperator}" Clicked="OnOperatorClicked" CommandParameter="−" />
+
+            <!-- Fila 4 -->
+            <Button Grid.Row="3" Grid.Column="0" Text="1"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="1" />
+            <Button Grid.Row="3" Grid.Column="1" Text="2"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="2" />
+            <Button Grid.Row="3" Grid.Column="2" Text="3"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="3" />
+            <Button Grid.Row="3" Grid.Column="3" Text="+"
+                    Style="{StaticResource KeyOperator}" Clicked="OnOperatorClicked" CommandParameter="+" />
+
+            <!-- Fila 5 -->
+            <Button Grid.Row="4" Grid.Column="0" Text="±"
+                    Style="{StaticResource KeyNumber}" Clicked="OnSignClicked"
+                    SemanticProperties.Hint="Cambia el signo" />
+            <Button Grid.Row="4" Grid.Column="1" Text="0"
+                    Style="{StaticResource KeyNumber}" Clicked="OnDigitClicked" CommandParameter="0" />
+            <Button Grid.Row="4" Grid.Column="2" Text=","
+                    Style="{StaticResource KeyNumber}" Clicked="OnDecimalClicked"
+                    SemanticProperties.Hint="Punto decimal" />
+            <Button Grid.Row="4" Grid.Column="3" Text="="
+                    Style="{StaticResource KeyEquals}" Clicked="OnEqualsClicked" />
+        </Grid>
+    </Grid>
+
+</ContentPage>
